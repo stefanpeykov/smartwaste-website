@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Waste Recycling - иновативни решения за рециклиране и управление на отпадъци за по-чиста околна среда.">
+    <title>Smart Waste Recycling | Управление и рециклиране на отпадъци</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2d3436;
+            line-height: 1.6;
+            background: #f8f9fa;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header & Navigation */
+        header {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2d6a4f;
+        }
+        .logo span {
+            color: #40916c;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin-left: 30px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #2d3436;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #2d6a4f;
+        }
+        .burger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .burger div {
+            width: 25px;
+            height: 3px;
+            background: #2d3436;
+            margin: 4px;
+            transition: 0.3s;
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #d8f3dc, #b7e4c7);
+            padding: 80px 0;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            color: #1b4332;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.3rem;
+            color: #2d6a4f;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        .btn {
+            display: inline-block;
+            background: #2d6a4f;
+            color: #ffffff;
+            padding: 14px 35px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #1b4332;
+        }
+        /* Sections */
+        section {
+            padding: 70px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1b4332;
+            margin-bottom: 50px;
+        }
+        /* About */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .about-text {
+            flex: 1 1 500px;
+        }
+        .about-text p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .about-image {
+            flex: 1 1 400px;
+            background: #ced4da;
+            height: 300px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            background-image: url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .service-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            color: #1b4332;
+            margin-bottom: 15px;
+        }
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            background: #ced4da;
+            height: 250px;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s;
+        }
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+        /* Contact */
+        .contact-wrapper {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .contact-info, .contact-form {
+            flex: 1 1 400px;
+        }
+        .contact-info p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        .contact-form button {
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .map {
+            margin-top: 40px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        /* Footer */
+        footer {
+            background: #1b4332;
+            color: #f1f1f1;
+            text-align: center;
+            padding: 30px 0;
+        }
+        footer a {
+            color: #b7e4c7;
+            text-decoration: none;
+        }
+        /* Mobile */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                right: 0;
+                top: 70px;
+                background: white;
+                flex-direction: column;
+                width: 100%;
+                text-align: center;
+                display: none;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .nav-links li {
+                margin: 20px 0;
+            }
+            .burger {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Smart<span>Waste</span> Recycling</div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Начало</a></li>
+                    <li><a href="#about">За нас</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#gallery">Галерия</a></li>
+                    <li><a href="#contact">Контакти</a></li>
+                </ul>
+                <div class="burger" id="burger">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Иновативно рециклиране за по-чист свят</h1>
+            <p>Smart Waste Recycling предлага цялостни решения за събиране, обработка и рециклиране на отпадъци за бизнеса и домакинствата.</p>
+            <a href="#contact" class="btn">Свържете се с нас</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">За Smart Waste Recycling</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Ние сме екип от професионалисти, посветени на опазването на околната среда чрез модерни технологии за рециклиране. Създадени с мисията да намалим отпадъците и да увеличим повторната употреба на ресурсите.</p>
+                    <p>Използваме интелигентни системи за сортиране и проследяване на отпадъчните потоци, което гарантира максимална ефективност и прозрачност за нашите клиенти. Работим с малки и големи предприятия, общини и партньори в цялата страна.</p>
+                </div>
+                <div class="about-image" title="Рециклиращо съоръжение"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" style="background: #edf7f0;">
+        <div class="container">
+            <h2 class="section-title">Нашите услуги</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">♻️</div>
+                    <h3>Събиране и транспортиране</h3>
+                    <p>Организираме редовно извозване на смесени и разделно събрани отпадъци с GPS проследяване.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏭</div>
+                    <h3>Индустриално рециклиране</h3>
+                    <p>Специализирани решения за фабрики и производства – метал, пластмаса, хартия и опасни отпадъци.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Консултации и одит</h3>
+                    <p>Анализираме отпадъчния ви поток и предлагаме стратегии за намаляване и оптимизация на разходите.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌱</div>
+                    <h3>Компостиране</h3>
+                    <p>Превръщаме биоразградимите отпадъци в качествен компост за селското стопанство и градинарство.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title">Галерия</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1604187351574-c75ca9b65938?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');" title="Съоръжение за рециклиране"></div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');" title="Камион за сметосъбиране"></div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');" title="Рециклирани материали"></div>
+                <div class="gallery-item" style="background-image: url('https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');" title="Екип по чистота"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="background: #f4f4f4;">
+        <div class="container">
+            <h2 class="section-title">Контакти</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <p><strong>📍 Адрес:</strong> ул. "Екология" №15, София, България</p>
+                    <p><strong>📞 Телефон:</strong> +359 2 123 4567</p>
+                    <p><strong>✉️ Имейл:</strong> office@smartwaste.bg</p>
+                    <p><strong>🕒 Работно време:</strong> Пон - Пет: 8:00 - 17:00</p>
+                    <p>Последвайте ни във <a href="#">Facebook</a> и <a href="#">LinkedIn</a>.</p>
+                </div>
+                <div class="contact-form">
+                    <form action="#" method="post">
+                        <input type="text" placeholder="Вашето име" required>
+                        <input type="email" placeholder="Имейл" required>
+                        <textarea rows="5" placeholder="Вашето съобщение"></textarea>
+                        <button type="submit">Изпратете запитване</button>
+                    </form>
+                </div>
+            </div>
+            <div class="map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2902.123456789!2d23.3218675!3d42.6977082!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDQxJzUxLjgiTiAyM8KwMTknMTguNyJF!5e0!3m2!1sbg!2sbg!4v1685000000000" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Smart Waste Recycling. Всички права запазени. | <a href="#">Политика за поверителност</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Мобилно меню
+        const burger = document.getElementById('burger');
+        const navLinks = document.getElementById('navLinks');
+        burger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        // Плавно скролиране за стари браузъри (по желание)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                // Затваряме мобилното меню след клик
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
